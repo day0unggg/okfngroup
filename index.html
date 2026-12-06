@@ -7,36 +7,36 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
   * { box-sizing: border-box; }
-  body { margin: 0; background: #fdf6f2; color: #1e2530; font-family: 'Noto Sans KR', sans-serif; }
-  header { background: #1a120c; color: #fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  body { margin: 0; background: #f6f5f1; color: #1e2530; font-family: 'Noto Sans KR', sans-serif; }
+  header { background: #0f172a; color: #fff; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   header h1 { font-size: 18px; margin: 0; font-weight: 700; }
-  header p { margin: 2px 0 0; font-size: 12px; color: #d9b8a3; }
-  #status { font-size: 12px; color: #d9b8a3; }
+  header p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+  #status { font-size: 12px; color: #94a3b8; }
   #status.ok { color: #5eead4; }
   #status.err { color: #fca5a5; }
-  button { background: #FF5720; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
-  button:hover { background: #d9431a; }
-  nav { background: #2b1b10; padding: 0 28px; display: flex; gap: 4px; overflow-x: auto; }
-  nav .tab { padding: 12px 16px; font-size: 13px; color: #a9876f; white-space: nowrap; border-bottom: 2px solid transparent; cursor: default; }
-  nav .tab.ready { color: #d9b8a3; cursor: pointer; }
+  button { background: #0d9488; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  button:hover { background: #0f766e; }
+  nav { background: #1e293b; padding: 0 28px; display: flex; gap: 4px; overflow-x: auto; }
+  nav .tab { padding: 12px 16px; font-size: 13px; color: #64748b; white-space: nowrap; border-bottom: 2px solid transparent; cursor: default; }
+  nav .tab.ready { color: #94a3b8; cursor: pointer; }
   nav .tab.ready:hover { color: #fff; }
-  nav .tab.active { color: #fff; border-bottom-color: #FF5720; font-weight: 700; }
+  nav .tab.active { color: #fff; border-bottom-color: #0d9488; font-weight: 700; }
   main { max-width: 1200px; margin: 0 auto; padding: 24px; }
   .kpi-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
   .kpi-card { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 16px; flex: 1; min-width: 150px; }
   .kpi-card .label { font-size: 12px; color: #64748b; margin: 0 0 6px; }
-  .kpi-card .value { font-size: 22px; font-weight: 700; margin: 0; color: #3a1f12; }
+  .kpi-card .value { font-size: 22px; font-weight: 700; margin: 0; color: #0f172a; }
   .kpi-card.insight .value { font-size: 15px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
   .card { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 16px; }
-  .card h2 { font-size: 14px; margin: 0 0 12px; font-weight: 700; color: #4a2e1a; }
+  .card h2 { font-size: 14px; margin: 0 0 12px; font-weight: 700; color: #334155; }
   .chart-wrap { position: relative; height: 260px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f4; white-space: nowrap; }
   th { color: #64748b; font-weight: 700; background: #f8fafc; }
   tbody tr:hover { background: #f8fafc; }
-  #configNotice { background: #fff7ed; border: 1px solid #FF5720; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: #9a3412; display: none; }
+  #configNotice { background: #fff7ed; border: 1px solid #fdba74; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: #9a3412; display: none; }
   code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
   .tabpage { display: none; }
   .tabpage.active { display: block; }
@@ -70,6 +70,7 @@
     <b>설정이 필요합니다.</b> 이 파일 하단의 <code>SPREADSHEET_ID</code>와 <code>API_KEY</code> 값을 채워야 데이터를 불러올 수 있습니다.
   </div>
 
+  <!-- ===================== 2. 재직자 현황 ===================== -->
   <!-- ===================== 1. 전체 ===================== -->
   <div class="tabpage active" id="page-overview">
     <div class="kpi-row" id="kpiOverview"></div>
@@ -110,10 +111,10 @@
     </div>
   </div>
 
-  <!-- ===================== 5. 평가 및 보상 ===================== -->
+  <!-- ===================== 3. 평가 및 보상 ===================== -->
   <div class="tabpage" id="page-comp">
     <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
-      <span id="compAsOf" style="font-size:12px; color:#9a3412; background:#ffe4d6; padding:4px 10px; border-radius:999px;"></span>
+      <span id="compAsOf" style="font-size:12px; color:#64748b; background:#f1f5f9; padding:4px 10px; border-radius:999px;"></span>
     </div>
     <div class="kpi-row" id="kpiComp"></div>
 
@@ -141,7 +142,7 @@
     </div>
   </div>
 
-  <!-- ===================== 6. 퇴사 분석 ===================== -->
+  <!-- ===================== 4. 퇴사 분석 ===================== -->
   <div class="tabpage" id="page-exit">
     <div class="kpi-row" id="kpiExit"></div>
 
@@ -180,7 +181,7 @@
     </div>
   </div>
 
-  <!-- ===================== 2. 채용 ===================== -->
+  <!-- ===================== 5. 채용 ===================== -->
   <div class="tabpage" id="page-recruit">
     <div class="kpi-row" id="kpiRecruit"></div>
 
@@ -198,7 +199,7 @@
     </div>
   </div>
 
-  <!-- ===================== 3. 신규입사자·온보딩 ===================== -->
+  <!-- ===================== 6. 신규입사자·온보딩 ===================== -->
   <div class="tabpage" id="page-onboarding">
     <div class="kpi-row" id="kpiOnboarding"></div>
 
@@ -240,8 +241,8 @@ const RANGES = {
 };
 
 const charts = {};
-const COLORS = { blue: "#FF5720", orange: "#FF5720", teal: "#FF5720", red: "#FF5720", gray: "#FF5720", purple: "#FF5720", amber: "#FF5720" };
-const PALETTE = ["#FF5720", "#FFA270", "#C9431A", "#FFD9C2", "#8C2E0F"];
+const COLORS = { blue: "#2B4071", orange: "#2B4071", teal: "#2B4071", red: "#2B4071", gray: "#2B4071", purple: "#2B4071", amber: "#2B4071" };
+const PALETTE = ["#2B4071", "#8691A5", "#4D5074", "#C2C8D2", "#1C2A49"];
 
 Chart.register(ChartDataLabels);
 Chart.defaults.set('plugins.datalabels', { display: false });
@@ -337,7 +338,7 @@ function renderBar(id, map, labels, color, showLabels) {
 }
 function renderLevelBoxplot(map) {
   const levels = ["사원", "대리", "과장", "차장", "부장"];
-  const levelColors = ["#FFD9C2", "#FFA270", "#FF8A4C", "#FF5720", "#8C2E0F"];
+  const levelColors = ["#C2C8D2", "#8691A5", "#4D5074", "#2B4071", "#1C2A49"];
   const data = levels.map((lv) => ({
     min: num(map[`직급별 연봉 Min (${lv})`]),
     q1: num(map[`직급별 연봉 Q1 (${lv})`]),
@@ -355,7 +356,7 @@ function renderLevelBoxplot(map) {
         backgroundColor: levelColors.map((c) => c + "59"),
         borderColor: levelColors,
         borderWidth: 2,
-        medianColor: "#3a1f12",
+        medianColor: "#0f172a",
         itemRadius: 0,
         data,
       }],
@@ -383,7 +384,7 @@ function renderLevelBoxplot(map) {
           beginAtZero: false,
           title: { display: true, text: "만원" },
           ticks: { callback: (v) => Number(v).toLocaleString() },
-          grid: { color: "#f5e6dd" },
+          grid: { color: "#eef1f4" },
         },
         x: { grid: { display: false } },
       },
@@ -397,7 +398,7 @@ function kpiHtml(items) {
   ).join("");
 }
 
-/* ---------- 재직자 현황 ---------- */
+/* ---------- 2. 재직자 현황 ---------- */
 function renderStaffPage(map) {
   document.getElementById("kpiStaff").innerHTML = kpiHtml([
     { label: "총 재직자 수", value: Math.round(num(map["총 재직자 수"])).toLocaleString() + "명" },
@@ -411,7 +412,7 @@ function renderStaffPage(map) {
   renderBar("chartDept", map, ["HR팀", "IT개발팀", "R&D센터", "영업팀", "재무팀"], COLORS.blue);
 }
 
-/* ---------- 평가 및 보상 ---------- */
+/* ---------- 3. 평가 및 보상 ---------- */
 function renderCompPage(map) {
   document.getElementById("compAsOf").textContent = "기준: " + (map["기준"] || "-");
   document.getElementById("kpiComp").innerHTML = kpiHtml([
@@ -465,7 +466,7 @@ function renderCompPage(map) {
   }, ["기본급", "고정연장수당"], (v) => v + "%");
 }
 
-/* ---------- 퇴사 분석 ---------- */
+/* ---------- 4. 퇴사 분석 ---------- */
 function renderExitPage(map) {
   document.getElementById("kpiExit").innerHTML = kpiHtml([
     { label: "총 퇴사자 수", value: Math.round(num(map["총 퇴사자 수"])).toLocaleString() + "명" },
@@ -528,7 +529,7 @@ function setupTrendDropdown(rows, selectId, canvasId, colorHex) {
 
 let lastOnboardingStats = null;
 
-/* ---------- 전체 ---------- */
+/* ---------- 1. 전체 ---------- */
 function renderOverviewPage(staffMap, compMap, exitMap, recruitMap) {
   document.getElementById("kpiOverview").innerHTML = kpiHtml([
     { label: "총 재직자 수", value: Math.round(num(staffMap["총 재직자 수"])).toLocaleString() + "명" },
@@ -607,7 +608,7 @@ function renderRecruitTable(rows) {
 }
 
 
-/* ---------- 신규입사자·온보딩 ---------- */
+/* ---------- 6. 신규입사자·온보딩 ---------- */
 function renderOnboardingPage(rows) {
   const headerRowIdx = rows.findIndex((r) => r.includes("사번"));
   if (headerRowIdx === -1) return;
